@@ -1,0 +1,20 @@
+{
+  "_comment": "Copy this to eval_dataset.json and replace with YOUR questions + the document titles that should answer them. 'expected_doc_titles' are case-insensitive SUBSTRINGS of the document title, so you don't need UUIDs. 10-50 real questions is plenty to catch regressions.",
+  "queries": [
+    {
+      "question": "What were the key findings in the annual report?",
+      "expected_doc_titles": ["Annual Report 2024"],
+      "note": "semantic question - vector should already do well here"
+    },
+    {
+      "question": "Where is my Q3 invoice?",
+      "expected_doc_titles": ["Q3_2024_invoice"],
+      "note": "exact-token / filename lookup - keyword leg should help"
+    },
+    {
+      "question": "Tóm tắt hợp đồng thuê nhà",
+      "expected_doc_titles": ["hợp đồng thuê", "rental agreement"],
+      "note": "cross-lingual: VI question, may match VI or EN titles"
+    }
+  ]
+}

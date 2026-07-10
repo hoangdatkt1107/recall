@@ -1,0 +1,22 @@
+# Local development: only Postgres+pgvector runs in Docker
+# Ollama runs natively on macOS for Metal GPU acceleration
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: skw-db
+    environment:
+      POSTGRES_USER: skw
+      POSTGRES_PASSWORD: skw_dev_password
+      POSTGRES_DB: skw
+    ports:
+      - "5432:5432"
+    volumes:
+      - skw_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U skw -d skw"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  skw_pgdata:
